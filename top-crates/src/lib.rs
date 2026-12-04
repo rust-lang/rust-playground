@@ -440,6 +440,8 @@ fn write_scratch_cargo_toml(
         deps.insert(name, version);
     }
     let manifest_content = ::toml::to_string(&manifest).expect("Could not serialize manifest");
+    // eprintln!("#####\n{manifest_content}\n#####");
+
     fs::write(&manifest_path, manifest_content).expect("Could not write manifest");
 
     (scratch_dir, manifest_path)
@@ -533,7 +535,11 @@ fn extend_direct_dependencies(
         let mut next_to_visit = BTreeSet::new();
 
         for pkg_id in to_visit {
+            // eprintln!("{pkg_id}");
+
             for (dep_pkg_id, deps) in resolve.deps(pkg_id) {
+                // eprintln!("->{dep_pkg_id}");
+
                 // Don't add excluded packages
                 if global
                     .modifications
@@ -589,6 +595,14 @@ fn extend_direct_dependencies(
                             platform.matches(PLAYGROUND_TARGET_PLATFORM, global.target_info.cfg())
                         })
                     };
+
+                    // eprintln!(
+                    //     "-->{dep_name} [{:?}, platform: {}] {:?} / {}",
+                    //     used(),
+                    //     for_our_platform(),
+                    //     dep.features().iter().collect::<Vec<_>>(),
+                    //     dep.uses_default_features(),
+                    // );
 
                     if !used().include() || !for_our_platform() {
                         continue;
