@@ -31,7 +31,7 @@ struct GlobalState<'cfg> {
 }
 
 /// The list of crates from crates.io
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Deserialize, Default)]
 struct TopCrates {
     crates: Vec<Crate>,
 }
@@ -440,6 +440,8 @@ fn write_scratch_cargo_toml(
         deps.insert(name, version);
     }
     let manifest_content = ::toml::to_string(&manifest).expect("Could not serialize manifest");
+    // eprintln!("#####\n{manifest_content}\n#####");
+
     fs::write(&manifest_path, manifest_content).expect("Could not write manifest");
 
     (scratch_dir, manifest_path)
@@ -533,7 +535,11 @@ fn extend_direct_dependencies(
         let mut next_to_visit = BTreeSet::new();
 
         for pkg_id in to_visit {
+            // eprintln!("{pkg_id}");
+
             for (dep_pkg_id, deps) in resolve.deps(pkg_id) {
+                // eprintln!("->{dep_pkg_id}");
+
                 // Don't add excluded packages
                 if global
                     .modifications
@@ -556,25 +562,49 @@ fn extend_direct_dependencies(
                 for dep in deps {
                     let dep_name = dep.name_in_toml();
 
-                    let active = if dep.is_optional() {
-                        feature_resolve.is_dep_activated(
-                            pkg_id,
-                            resolver::features::FeaturesFor::default(),
-                            dep_name,
-                        )
-                    } else {
-                        true
-                    };
-
-                    if !active {
-                        continue;
+                    #[derive(Debug, Copy, Clone)]
+                    enum Used {
+                        Required,
+                        Optional { activated: bool },
                     }
 
-                    let for_our_platform = dep.platform().is_none_or(|platform| {
-                        platform.matches(PLAYGROUND_TARGET_PLATFORM, global.target_info.cfg())
-                    });
+                    impl Used {
+                        fn include(self) -> bool {
+                            match self {
+                                Used::Required => true,
+                                Used::Optional { activated } => activated,
+                            }
+                        }
+                    }
 
-                    if !for_our_platform {
+                    let used = || {
+                        if dep.is_optional() {
+                            let activated = feature_resolve.is_dep_activated(
+                                pkg_id,
+                                resolver::features::FeaturesFor::default(),
+                                dep_name,
+                            );
+                            Used::Optional { activated }
+                        } else {
+                            Used::Required
+                        }
+                    };
+
+                    let for_our_platform = || {
+                        dep.platform().is_none_or(|platform| {
+                            platform.matches(PLAYGROUND_TARGET_PLATFORM, global.target_info.cfg())
+                        })
+                    };
+
+                    // eprintln!(
+                    //     "-->{dep_name} [{:?}, platform: {}] {:?} / {}",
+                    //     used(),
+                    //     for_our_platform(),
+                    //     dep.features().iter().collect::<Vec<_>>(),
+                    //     dep.uses_default_features(),
+                    // );
+
+                    if !used().include() || !for_our_platform() {
                         continue;
                     }
 

@@ -23,7 +23,7 @@ RUN \
     --mount=type=cache,target=/usr/local/cargo/registry/ \
     --mount=type=cache,target=/target/ \
     cargo rustc --profile test --lib --locked -- --cfg force_docker -C relocation-model=static; \
-    test_bin=$(find /target/debug/deps/ -name "orchestrator*" -type f -perm -a=x); \
+    test_bin=$(find /target/debug/build/orchestrator/ -name "orchestrator*" -type f -perm -a=x); \
     mv "${test_bin}" /output/unit_tests_orchestrator;
 
 WORKDIR /ui
@@ -32,7 +32,7 @@ RUN \
     --mount=type=cache,target=/usr/local/cargo/registry/ \
     --mount=type=cache,target=/target/ \
     cargo rustc --tests --locked -- -C relocation-model=static; \
-    test_bin=$(find /target/debug/deps/ -name "ui*" -type f -perm -a=x); \
+    test_bin=$(find /target/debug/build/ui/ -name "ui*" -type f -perm -a=x); \
     mv "${test_bin}" /output/unit_tests_ui;
 
 RUN \
