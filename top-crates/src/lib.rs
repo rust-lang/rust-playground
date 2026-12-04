@@ -31,7 +31,7 @@ struct GlobalState<'cfg> {
 }
 
 /// The list of crates from crates.io
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Deserialize, Default)]
 struct TopCrates {
     crates: Vec<Crate>,
 }
