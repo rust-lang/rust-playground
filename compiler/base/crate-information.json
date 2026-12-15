@@ -11,7 +11,7 @@
   },
   {
     "name": "ahash",
-    "version": "0.8.15",
+    "version": "0.8.17",
     "id": "ahash"
   },
   {
@@ -136,7 +136,7 @@
   },
   {
     "name": "autocfg",
-    "version": "1.5.1",
+    "version": "1.5.2",
     "id": "autocfg"
   },
   {
@@ -156,12 +156,12 @@
   },
   {
     "name": "aws-lc-rs",
-    "version": "1.19.0",
+    "version": "1.20.0",
     "id": "aws_lc_rs"
   },
   {
     "name": "aws-lc-sys",
-    "version": "0.47.0",
+    "version": "0.48.0",
     "id": "aws_lc_sys"
   },
   {
@@ -211,7 +211,7 @@
   },
   {
     "name": "block-buffer",
-    "version": "0.12.1",
+    "version": "0.12.2",
     "id": "block_buffer"
   },
   {
@@ -221,7 +221,7 @@
   },
   {
     "name": "borsh",
-    "version": "1.8.1",
+    "version": "1.9.0",
     "id": "borsh"
   },
   {
@@ -291,7 +291,7 @@
   },
   {
     "name": "cc",
-    "version": "1.13.0",
+    "version": "1.14.0",
     "id": "cc"
   },
   {
@@ -311,7 +311,7 @@
   },
   {
     "name": "chrono",
-    "version": "0.4.45",
+    "version": "0.4.46",
     "id": "chrono"
   },
   {
@@ -406,7 +406,7 @@
   },
   {
     "name": "cookie",
-    "version": "0.18.3",
+    "version": "0.18.4",
     "id": "cookie"
   },
   {
@@ -421,7 +421,7 @@
   },
   {
     "name": "cpufeatures",
-    "version": "0.3.1",
+    "version": "0.3.2",
     "id": "cpufeatures"
   },
   {
@@ -496,7 +496,7 @@
   },
   {
     "name": "ctutils",
-    "version": "0.4.8",
+    "version": "0.4.9",
     "id": "ctutils"
   },
   {
@@ -601,7 +601,7 @@
   },
   {
     "name": "env_logger",
-    "version": "0.11.12",
+    "version": "0.11.13",
     "id": "env_logger"
   },
   {
@@ -691,7 +691,7 @@
   },
   {
     "name": "find-msvc-tools",
-    "version": "0.1.17",
+    "version": "0.1.18",
     "id": "find_msvc_tools"
   },
   {
@@ -723,11 +723,6 @@
     "name": "form_urlencoded",
     "version": "1.2.3",
     "id": "form_urlencoded"
-  },
-  {
-    "name": "fs_extra",
-    "version": "1.3.0",
-    "id": "fs_extra"
   },
   {
     "name": "funty",
@@ -811,7 +806,7 @@
   },
   {
     "name": "getrandom",
-    "version": "0.4.3",
+    "version": "0.4.4",
     "id": "getrandom"
   },
   {
@@ -831,7 +826,7 @@
   },
   {
     "name": "gimli",
-    "version": "0.34.0",
+    "version": "0.34.1",
     "id": "gimli"
   },
   {
@@ -876,7 +871,7 @@
   },
   {
     "name": "hashlink",
-    "version": "0.12.2",
+    "version": "0.12.3",
     "id": "hashlink"
   },
   {
@@ -946,7 +941,7 @@
   },
   {
     "name": "httpdate",
-    "version": "1.0.3",
+    "version": "1.0.4",
     "id": "httpdate"
   },
   {
@@ -956,12 +951,12 @@
   },
   {
     "name": "hybrid-array",
-    "version": "0.4.15",
+    "version": "0.4.16",
     "id": "hybrid_array"
   },
   {
     "name": "hyper",
-    "version": "1.13.0",
+    "version": "1.13.1",
     "id": "hyper"
   },
   {
@@ -971,7 +966,7 @@
   },
   {
     "name": "hyper-util",
-    "version": "0.1.21",
+    "version": "0.1.22",
     "id": "hyper_util"
   },
   {
@@ -1041,7 +1036,7 @@
   },
   {
     "name": "indexmap",
-    "version": "2.14.2",
+    "version": "2.15.0",
     "id": "indexmap"
   },
   {
@@ -1066,7 +1061,7 @@
   },
   {
     "name": "itertools",
-    "version": "0.15.0",
+    "version": "0.16.0",
     "id": "itertools"
   },
   {
@@ -1081,27 +1076,17 @@
   },
   {
     "name": "jiff",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "id": "jiff"
   },
   {
-    "name": "jiff",
-    "version": "0.2.46",
-    "id": "jiff_0_2_46"
-  },
-  {
     "name": "jiff-core",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "id": "jiff_core"
   },
   {
-    "name": "jiff-core",
-    "version": "0.1.8",
-    "id": "jiff_core_0_1_8"
-  },
-  {
     "name": "jiff-static",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "id": "jiff_static"
   },
   {
@@ -1146,7 +1131,7 @@
   },
   {
     "name": "libsqlite3-sys",
-    "version": "0.40.0",
+    "version": "0.41.0",
     "id": "libsqlite3_sys"
   },
   {
@@ -1226,7 +1211,7 @@
   },
   {
     "name": "memchr",
-    "version": "2.8.3",
+    "version": "2.8.4",
     "id": "memchr"
   },
   {
@@ -1256,7 +1241,7 @@
   },
   {
     "name": "mio",
-    "version": "1.2.5",
+    "version": "1.2.6",
     "id": "mio"
   },
   {
@@ -1266,7 +1251,7 @@
   },
   {
     "name": "moxcms",
-    "version": "0.8.1",
+    "version": "0.8.2",
     "id": "moxcms"
   },
   {
@@ -1661,7 +1646,7 @@
   },
   {
     "name": "pxfm",
-    "version": "0.1.30",
+    "version": "0.2.2",
     "id": "pxfm"
   },
   {
@@ -1691,7 +1676,7 @@
   },
   {
     "name": "rand",
-    "version": "0.10.4",
+    "version": "0.10.5",
     "id": "rand"
   },
   {
@@ -1831,7 +1816,7 @@
   },
   {
     "name": "rusqlite",
-    "version": "0.43.0",
+    "version": "0.44.0",
     "id": "rusqlite"
   },
   {
@@ -1841,7 +1826,7 @@
   },
   {
     "name": "rustc-hash",
-    "version": "2.1.3",
+    "version": "2.1.4",
     "id": "rustc_hash"
   },
   {
@@ -1856,7 +1841,7 @@
   },
   {
     "name": "rustls",
-    "version": "0.23.48",
+    "version": "0.23.49",
     "id": "rustls"
   },
   {
@@ -1883,11 +1868,6 @@
     "name": "ryu",
     "version": "1.0.23",
     "id": "ryu"
-  },
-  {
-    "name": "safe_arch",
-    "version": "1.2.0",
-    "id": "safe_arch"
   },
   {
     "name": "same-file",
@@ -1921,22 +1901,22 @@
   },
   {
     "name": "serde",
-    "version": "1.0.229",
+    "version": "1.0.230",
     "id": "serde"
   },
   {
     "name": "serde_core",
-    "version": "1.0.229",
+    "version": "1.0.230",
     "id": "serde_core"
   },
   {
     "name": "serde_derive",
-    "version": "1.0.229",
+    "version": "1.0.230",
     "id": "serde_derive"
   },
   {
     "name": "serde_json",
-    "version": "1.0.154",
+    "version": "1.0.157",
     "id": "serde_json"
   },
   {
@@ -1991,7 +1971,7 @@
   },
   {
     "name": "signal-hook-registry",
-    "version": "1.4.8",
+    "version": "1.4.9",
     "id": "signal_hook_registry"
   },
   {
@@ -2016,7 +1996,7 @@
   },
   {
     "name": "siphasher",
-    "version": "1.0.4",
+    "version": "1.0.5",
     "id": "siphasher"
   },
   {
@@ -2036,7 +2016,7 @@
   },
   {
     "name": "socket2",
-    "version": "0.6.5",
+    "version": "0.6.7",
     "id": "socket2"
   },
   {
@@ -2091,7 +2071,7 @@
   },
   {
     "name": "sync_wrapper",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "id": "sync_wrapper"
   },
   {
@@ -2111,7 +2091,7 @@
   },
   {
     "name": "tar",
-    "version": "0.4.46",
+    "version": "0.4.47",
     "id": "tar"
   },
   {
@@ -2191,7 +2171,7 @@
   },
   {
     "name": "tokio",
-    "version": "1.54.1",
+    "version": "1.54.2",
     "id": "tokio"
   },
   {
@@ -2281,17 +2261,17 @@
   },
   {
     "name": "tracing",
-    "version": "0.1.44",
+    "version": "0.1.45",
     "id": "tracing"
   },
   {
     "name": "tracing-attributes",
-    "version": "0.1.31",
+    "version": "0.1.32",
     "id": "tracing_attributes"
   },
   {
     "name": "tracing-core",
-    "version": "0.1.36",
+    "version": "0.1.37",
     "id": "tracing_core"
   },
   {
@@ -2301,7 +2281,7 @@
   },
   {
     "name": "tracing-subscriber",
-    "version": "0.3.23",
+    "version": "0.3.24",
     "id": "tracing_subscriber"
   },
   {
@@ -2366,7 +2346,7 @@
   },
   {
     "name": "unicode-segmentation",
-    "version": "1.13.3",
+    "version": "1.14.0",
     "id": "unicode_segmentation"
   },
   {
@@ -2441,7 +2421,7 @@
   },
   {
     "name": "walkdir",
-    "version": "2.5.1",
+    "version": "3.1.1",
     "id": "walkdir"
   },
   {
@@ -2486,7 +2466,7 @@
   },
   {
     "name": "which",
-    "version": "8.0.6",
+    "version": "8.0.7",
     "id": "which"
   },
   {
@@ -2496,7 +2476,7 @@
   },
   {
     "name": "wide",
-    "version": "1.7.1",
+    "version": "1.8.0",
     "id": "wide"
   },
   {
