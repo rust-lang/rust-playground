@@ -315,7 +315,7 @@ dependencies = [
  "ignore",
  "im-rc",
  "indexmap",
- "itertools",
+ "itertools 0.15.0",
  "jiff",
  "jobserver",
  "libc",
@@ -2417,6 +2417,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "itertools"
+version = "0.16.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "de7aab33a5f321dcd218eee5771b2b5fab21fcc09c39b40b7e2adb8fd882bfe8"
+dependencies = [
+ "either",
+]
+
+[[package]]
 name = "itoa"
 version = "1.0.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3364,7 +3373,7 @@ version = "0.1.7"
 dependencies = [
  "cargo",
  "cargo-util-schemas",
- "itertools",
+ "itertools 0.16.0",
  "reqwest",
  "semver",
  "serde",
