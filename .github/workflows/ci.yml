@@ -78,7 +78,7 @@ jobs:
     - name: Configure node
       uses: actions/setup-node@v6
       with:
-        node-version: 24.12
+        node-version: 24.24
     - name: Get pnpm version from package.json
       id: pnpm-version
       run: 'echo "pnpm_version=$(node -p ''require(`./ui/frontend/package.json`).engines.pnpm'')" >> $GITHUB_OUTPUT
