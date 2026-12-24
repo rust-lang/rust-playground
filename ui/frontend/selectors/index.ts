@@ -418,14 +418,6 @@ export const resetOldConfigurationSelector = createSelector(
   }
 );
 
-const notificationsSelector = (state: State) => state.notifications;
-
-export const showMultipleFilesSelector = createSelector(
-  allowMultipleFiles,
-  notificationsSelector,
-  (allowed, notifications) => allowed && !notifications.seenMultipleFiles,
-);
-
 const fileModeAutomaticallyChangedSelector = createSelector(
   (state: State) => state.configuration.fileViewAutomaticallyChangedFrom,
   (state: State) => state.configuration.fileView,
@@ -433,7 +425,6 @@ const fileModeAutomaticallyChangedSelector = createSelector(
 )
 
 export const anyNotificationsToShowSelector = createSelector(
-  showMultipleFilesSelector,
   excessiveExecutionSelector,
   resetConfigurationSelector,
   resetOldConfigurationSelector,
