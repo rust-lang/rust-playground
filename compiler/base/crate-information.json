@@ -211,7 +211,7 @@
   },
   {
     "name": "block-buffer",
-    "version": "0.12.2",
+    "version": "0.12.3",
     "id": "block_buffer"
   },
   {
@@ -226,7 +226,7 @@
   },
   {
     "name": "brotli",
-    "version": "9.1.5",
+    "version": "9.1.6",
     "id": "brotli"
   },
   {
@@ -291,7 +291,7 @@
   },
   {
     "name": "cc",
-    "version": "1.14.0",
+    "version": "1.15.0",
     "id": "cc"
   },
   {
@@ -621,7 +621,7 @@
   },
   {
     "name": "erased-serde",
-    "version": "0.4.11",
+    "version": "0.4.12",
     "id": "erased_serde"
   },
   {
@@ -961,7 +961,7 @@
   },
   {
     "name": "hyper-rustls",
-    "version": "0.27.10",
+    "version": "0.27.11",
     "id": "hyper_rustls"
   },
   {
@@ -1096,7 +1096,7 @@
   },
   {
     "name": "jobserver",
-    "version": "0.1.35",
+    "version": "0.1.36",
     "id": "jobserver"
   },
   {
@@ -1116,12 +1116,12 @@
   },
   {
     "name": "libbz2-rs-sys",
-    "version": "0.2.7",
+    "version": "0.2.8",
     "id": "libbz2_rs_sys"
   },
   {
     "name": "libc",
-    "version": "0.2.191",
+    "version": "0.2.192",
     "id": "libc"
   },
   {
@@ -1646,7 +1646,7 @@
   },
   {
     "name": "pxfm",
-    "version": "0.2.2",
+    "version": "0.2.3",
     "id": "pxfm"
   },
   {
@@ -1826,7 +1826,7 @@
   },
   {
     "name": "rustc-hash",
-    "version": "2.1.4",
+    "version": "2.1.5",
     "id": "rustc_hash"
   },
   {
@@ -1836,7 +1836,7 @@
   },
   {
     "name": "rustix",
-    "version": "1.1.6",
+    "version": "1.1.7",
     "id": "rustix"
   },
   {
@@ -1996,7 +1996,7 @@
   },
   {
     "name": "siphasher",
-    "version": "1.0.5",
+    "version": "1.0.6",
     "id": "siphasher"
   },
   {
@@ -2011,7 +2011,7 @@
   },
   {
     "name": "smallvec",
-    "version": "1.16.6",
+    "version": "1.16.7",
     "id": "smallvec"
   },
   {
@@ -2116,12 +2116,12 @@
   },
   {
     "name": "thiserror",
-    "version": "2.0.21",
+    "version": "2.0.24",
     "id": "thiserror"
   },
   {
     "name": "thiserror-impl",
-    "version": "2.0.21",
+    "version": "2.0.24",
     "id": "thiserror_impl"
   },
   {
@@ -2171,7 +2171,7 @@
   },
   {
     "name": "tokio",
-    "version": "1.54.2",
+    "version": "1.55.0",
     "id": "tokio"
   },
   {
@@ -2226,7 +2226,7 @@
   },
   {
     "name": "toml_edit",
-    "version": "0.25.21+spec-1.1.0",
+    "version": "0.25.22+spec-1.1.0",
     "id": "toml_edit"
   },
   {
@@ -2401,7 +2401,7 @@
   },
   {
     "name": "uuid",
-    "version": "1.29.3",
+    "version": "1.30.0",
     "id": "uuid"
   },
   {
@@ -2636,32 +2636,32 @@
   },
   {
     "name": "zstd",
-    "version": "0.14.5",
+    "version": "0.14.6",
     "id": "zstd"
   },
   {
     "name": "zstd-safe",
-    "version": "8.4.0",
+    "version": "8.5.0",
     "id": "zstd_safe"
   },
   {
     "name": "zstd-sys",
-    "version": "2.2.0+zstd.1.6.0",
+    "version": "2.2.1+zstd.1.6.0",
     "id": "zstd_sys"
   },
   {
     "name": "zune-core",
-    "version": "0.5.4",
+    "version": "0.5.6",
     "id": "zune_core"
   },
   {
     "name": "zune-inflate",
-    "version": "0.2.54",
+    "version": "0.2.56",
     "id": "zune_inflate"
   },
   {
     "name": "zune-jpeg",
-    "version": "0.5.15",
+    "version": "0.5.19",
     "id": "zune_jpeg"
   }
 ]

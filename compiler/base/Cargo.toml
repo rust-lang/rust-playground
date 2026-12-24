@@ -211,7 +211,7 @@ default-features = false
 
 [dependencies.block_buffer]
 package = "block-buffer"
-version = "=0.12.2"
+version = "=0.12.3"
 
 [dependencies.block_buffer_0_10_4]
 package = "block-buffer"
@@ -224,7 +224,7 @@ default-features = false
 
 [dependencies.brotli]
 package = "brotli"
-version = "=9.1.5"
+version = "=9.1.6"
 
 [dependencies.brotli_decompressor]
 package = "brotli-decompressor"
@@ -280,7 +280,7 @@ version = "=0.6.1"
 
 [dependencies.cc]
 package = "cc"
-version = "=1.14.0"
+version = "=1.15.0"
 features = ["parallel"]
 
 [dependencies.cfg_aliases]
@@ -563,7 +563,7 @@ version = "=1.0.3"
 
 [dependencies.erased_serde]
 package = "erased-serde"
-version = "=0.4.11"
+version = "=0.4.12"
 features = ["alloc"]
 default-features = false
 
@@ -862,7 +862,7 @@ features = ["client", "full", "http1"]
 
 [dependencies.hyper_rustls]
 package = "hyper-rustls"
-version = "=0.27.10"
+version = "=0.27.11"
 features = ["http1", "tls12"]
 default-features = false
 
@@ -985,7 +985,7 @@ version = "=1.0.0"
 
 [dependencies.jobserver]
 package = "jobserver"
-version = "=0.1.35"
+version = "=0.1.36"
 default-features = false
 
 [dependencies.json5]
@@ -1002,13 +1002,13 @@ version = "=0.5.3"
 
 [dependencies.libbz2_rs_sys]
 package = "libbz2-rs-sys"
-version = "=0.2.7"
+version = "=0.2.8"
 features = ["rust-allocator"]
 default-features = false
 
 [dependencies.libc]
 package = "libc"
-version = "=0.2.191"
+version = "=0.2.192"
 
 [dependencies.libm]
 package = "libm"
@@ -1470,7 +1470,7 @@ version = "=2.3.0"
 
 [dependencies.pxfm]
 package = "pxfm"
-version = "=0.2.2"
+version = "=0.2.3"
 
 [dependencies.qoi]
 package = "qoi"
@@ -1634,7 +1634,7 @@ version = "=0.1.28"
 
 [dependencies.rustc_hash]
 package = "rustc-hash"
-version = "=2.1.4"
+version = "=2.1.5"
 
 [dependencies.rustc_version]
 package = "rustc_version"
@@ -1642,7 +1642,7 @@ version = "=0.4.1"
 
 [dependencies.rustix]
 package = "rustix"
-version = "=1.1.6"
+version = "=1.1.7"
 features = ["fs", "std", "termios"]
 
 [dependencies.rustls]
@@ -1784,7 +1784,7 @@ default-features = false
 
 [dependencies.siphasher]
 package = "siphasher"
-version = "=1.0.5"
+version = "=1.0.6"
 
 [dependencies.siphasher_0_3_11]
 package = "siphasher"
@@ -1796,7 +1796,7 @@ version = "=0.4.12"
 
 [dependencies.smallvec]
 package = "smallvec"
-version = "=1.16.6"
+version = "=1.16.7"
 features = ["const_generics", "const_new"]
 
 [dependencies.socket2]
@@ -1886,11 +1886,11 @@ version = "=0.4.4"
 
 [dependencies.thiserror]
 package = "thiserror"
-version = "=2.0.21"
+version = "=2.0.24"
 
 [dependencies.thiserror_impl]
 package = "thiserror-impl"
-version = "=2.0.21"
+version = "=2.0.24"
 
 [dependencies.thread_id]
 package = "thread-id"
@@ -1934,7 +1934,7 @@ features = ["alloc", "borsh", "grab_spare_slice", "latest_stable_rust", "schemar
 
 [dependencies.tokio]
 package = "tokio"
-version = "=1.54.2"
+version = "=1.55.0"
 features = ["fs", "full", "io-util", "net", "rt", "rt-multi-thread", "sync", "test-util", "time"]
 
 [dependencies.tokio_io]
@@ -1986,7 +1986,7 @@ default-features = false
 
 [dependencies.toml_edit]
 package = "toml_edit"
-version = "=0.25.21"
+version = "=0.25.22"
 
 [dependencies.toml_parser]
 package = "toml_parser"
@@ -2135,7 +2135,7 @@ version = "=1.0.0"
 
 [dependencies.uuid]
 package = "uuid"
-version = "=1.29.3"
+version = "=1.30.0"
 features = ["serde", "v1", "v3", "v4", "v5", "v6", "v7", "v8"]
 
 [dependencies.v_frame]
@@ -2343,33 +2343,33 @@ version = "=1.0.23"
 
 [dependencies.zstd]
 package = "zstd"
-version = "=0.14.5"
+version = "=0.14.6"
 default-features = false
 
 [dependencies.zstd_safe]
 package = "zstd-safe"
-version = "=8.4.0"
+version = "=8.5.0"
 features = ["std"]
 default-features = false
 
 [dependencies.zstd_sys]
 package = "zstd-sys"
-version = "=2.2.0"
+version = "=2.2.1"
 default-features = false
 
 [dependencies.zune_core]
 package = "zune-core"
-version = "=0.5.4"
+version = "=0.5.6"
 
 [dependencies.zune_inflate]
 package = "zune-inflate"
-version = "=0.2.54"
+version = "=0.2.56"
 features = ["zlib"]
 default-features = false
 
 [dependencies.zune_jpeg]
 package = "zune-jpeg"
-version = "=0.5.15"
+version = "=0.5.19"
 
 [build-dependencies.addr2line]
 package = "addr2line"
@@ -2555,7 +2555,7 @@ default-features = false
 
 [build-dependencies.block_buffer]
 package = "block-buffer"
-version = "=0.12.2"
+version = "=0.12.3"
 
 [build-dependencies.block_buffer_0_10_4]
 package = "block-buffer"
@@ -2568,7 +2568,7 @@ default-features = false
 
 [build-dependencies.brotli]
 package = "brotli"
-version = "=9.1.5"
+version = "=9.1.6"
 
 [build-dependencies.brotli_decompressor]
 package = "brotli-decompressor"
@@ -2624,7 +2624,7 @@ version = "=0.6.1"
 
 [build-dependencies.cc]
 package = "cc"
-version = "=1.14.0"
+version = "=1.15.0"
 features = ["parallel"]
 
 [build-dependencies.cfg_aliases]
@@ -2907,7 +2907,7 @@ version = "=1.0.3"
 
 [build-dependencies.erased_serde]
 package = "erased-serde"
-version = "=0.4.11"
+version = "=0.4.12"
 features = ["alloc"]
 default-features = false
 
@@ -3206,7 +3206,7 @@ features = ["client", "full", "http1"]
 
 [build-dependencies.hyper_rustls]
 package = "hyper-rustls"
-version = "=0.27.10"
+version = "=0.27.11"
 features = ["http1", "tls12"]
 default-features = false
 
@@ -3329,7 +3329,7 @@ version = "=1.0.0"
 
 [build-dependencies.jobserver]
 package = "jobserver"
-version = "=0.1.35"
+version = "=0.1.36"
 default-features = false
 
 [build-dependencies.json5]
@@ -3346,13 +3346,13 @@ version = "=0.5.3"
 
 [build-dependencies.libbz2_rs_sys]
 package = "libbz2-rs-sys"
-version = "=0.2.7"
+version = "=0.2.8"
 features = ["rust-allocator"]
 default-features = false
 
 [build-dependencies.libc]
 package = "libc"
-version = "=0.2.191"
+version = "=0.2.192"
 
 [build-dependencies.libm]
 package = "libm"
@@ -3814,7 +3814,7 @@ version = "=2.3.0"
 
 [build-dependencies.pxfm]
 package = "pxfm"
-version = "=0.2.2"
+version = "=0.2.3"
 
 [build-dependencies.qoi]
 package = "qoi"
@@ -3978,7 +3978,7 @@ version = "=0.1.28"
 
 [build-dependencies.rustc_hash]
 package = "rustc-hash"
-version = "=2.1.4"
+version = "=2.1.5"
 
 [build-dependencies.rustc_version]
 package = "rustc_version"
@@ -3986,7 +3986,7 @@ version = "=0.4.1"
 
 [build-dependencies.rustix]
 package = "rustix"
-version = "=1.1.6"
+version = "=1.1.7"
 features = ["fs", "std", "termios"]
 
 [build-dependencies.rustls]
@@ -4128,7 +4128,7 @@ default-features = false
 
 [build-dependencies.siphasher]
 package = "siphasher"
-version = "=1.0.5"
+version = "=1.0.6"
 
 [build-dependencies.siphasher_0_3_11]
 package = "siphasher"
@@ -4140,7 +4140,7 @@ version = "=0.4.12"
 
 [build-dependencies.smallvec]
 package = "smallvec"
-version = "=1.16.6"
+version = "=1.16.7"
 features = ["const_generics", "const_new"]
 
 [build-dependencies.socket2]
@@ -4230,11 +4230,11 @@ version = "=0.4.4"
 
 [build-dependencies.thiserror]
 package = "thiserror"
-version = "=2.0.21"
+version = "=2.0.24"
 
 [build-dependencies.thiserror_impl]
 package = "thiserror-impl"
-version = "=2.0.21"
+version = "=2.0.24"
 
 [build-dependencies.thread_id]
 package = "thread-id"
@@ -4278,7 +4278,7 @@ features = ["alloc", "borsh", "grab_spare_slice", "latest_stable_rust", "schemar
 
 [build-dependencies.tokio]
 package = "tokio"
-version = "=1.54.2"
+version = "=1.55.0"
 features = ["fs", "full", "io-util", "net", "rt", "rt-multi-thread", "sync", "test-util", "time"]
 
 [build-dependencies.tokio_io]
@@ -4330,7 +4330,7 @@ default-features = false
 
 [build-dependencies.toml_edit]
 package = "toml_edit"
-version = "=0.25.21"
+version = "=0.25.22"
 
 [build-dependencies.toml_parser]
 package = "toml_parser"
@@ -4479,7 +4479,7 @@ version = "=1.0.0"
 
 [build-dependencies.uuid]
 package = "uuid"
-version = "=1.29.3"
+version = "=1.30.0"
 features = ["serde", "v1", "v3", "v4", "v5", "v6", "v7", "v8"]
 
 [build-dependencies.v_frame]
@@ -4687,30 +4687,30 @@ version = "=1.0.23"
 
 [build-dependencies.zstd]
 package = "zstd"
-version = "=0.14.5"
+version = "=0.14.6"
 default-features = false
 
 [build-dependencies.zstd_safe]
 package = "zstd-safe"
-version = "=8.4.0"
+version = "=8.5.0"
 features = ["std"]
 default-features = false
 
 [build-dependencies.zstd_sys]
 package = "zstd-sys"
-version = "=2.2.0"
+version = "=2.2.1"
 default-features = false
 
 [build-dependencies.zune_core]
 package = "zune-core"
-version = "=0.5.4"
+version = "=0.5.6"
 
 [build-dependencies.zune_inflate]
 package = "zune-inflate"
-version = "=0.2.54"
+version = "=0.2.56"
 features = ["zlib"]
 default-features = false
 
 [build-dependencies.zune_jpeg]
 package = "zune-jpeg"
-version = "=0.5.15"
+version = "=0.5.19"
