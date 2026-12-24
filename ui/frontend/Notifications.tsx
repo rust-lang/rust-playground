@@ -5,7 +5,6 @@ import { preserveContentAndChangeFileView } from './actions';
 import { useAppDispatch, useAppSelector } from './hooks';
 import * as client from './reducers/client';
 import { acknowledgeAutomaticFileView } from './reducers/configuration';
-import { seenMultipleFiles } from './reducers/notifications';
 import { allowLongRun, wsExecuteKillCurrent } from './reducers/output/execute';
 import * as selectors from './selectors';
 import { FileView } from './types';
@@ -27,41 +26,12 @@ const Notifications: React.FC = () => {
 
   return (
     <dialog ref={dialog} className={styles.container}>
-      <MultiFileNotification />
       <ExcessiveExecutionNotification />
       <ResetConfigurationNotification />
       <ResetOldConfigurationNotification />
       <FileModeChangedByUrlNotification />
     </dialog>
   );
-};
-
-const MultiFileNotification: React.FC = () => {
-  'use memo';
-
-  const showIt = useAppSelector(selectors.showMultipleFilesSelector);
-
-  const dispatch = useAppDispatch();
-  const seenIt = () => dispatch(seenMultipleFiles());
-  const single = () => {
-    dispatch(preserveContentAndChangeFileView(FileView.Single));
-    dispatch(seenMultipleFiles());
-  };
-  const multiple = () => {
-    dispatch(preserveContentAndChangeFileView(FileView.Multiple));
-    dispatch(seenMultipleFiles());
-  };
-
-  return showIt ? (
-    <Notification onClose={seenIt}>
-      The Playground now allows editing multiple files! Turn this feature on and off in the
-      configuration menu.
-      <div className={styles.action}>
-        <button onClick={single}>Stay in single file mode</button>
-        <button onClick={multiple}>Change to multiple file mode</button>
-      </div>
-    </Notification>
-  ) : null;
 };
 
 const FileModeChangedByUrlNotification: React.FC = () => {
