@@ -39,6 +39,7 @@
     "@types/route-parser": "^0.1.4",
     "autoprefixer": "^10.2.4",
     "compression-rspack-plugin": "^0.2.0",
+    "css-modules-content-mapper": "^1.0.1",
     "monaco-editor-webpack-plugin": "^7.0.1",
     "normalize.css": "^8.0.0",
     "oxlint": "^1.99.0",
@@ -56,17 +57,17 @@
     "ts-checker-rspack-plugin": "^1.5.1",
     "ts-essentials": "^10.0.0",
     "tsrs": "^7.1.0",
-    "typescript": "^6.0.0",
-    "typescript-plugin-css-modules": "^5.0.0"
+    "typescript": "^7.1.2"
   },
   "engines": {
     "node": "^24.12",
     "pnpm": "^12.0"
   },
   "scripts": {
+    "check": "tsc --noEmit --runExternalCode",
     "test": "rstest",
-    "test:lint": "oxlint",
-    "test:lint:fix": "oxlint --fix",
+    "test:lint": "TSRS_LINT_RUN_EXTERNAL_CODE=1 oxlint",
+    "test:lint:fix": "TSRS_LINT_RUN_EXTERNAL_CODE=1 oxlint --fix",
     "test:style": "pnpm run test:style:prettier && pnpm run test:style:stylelint",
     "test:style:fix": "pnpm run test:style:prettier:fix && pnpm run test:style:stylelint:fix",
     "test:style:prettier": "prettier --check .",
