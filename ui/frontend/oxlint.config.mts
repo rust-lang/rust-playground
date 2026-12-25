@@ -47,7 +47,6 @@ export default defineConfig({
     // Found during the transition to oxlint; should likely be addressed
     'no-await-in-loop': 'off',
     'no-shadow': 'off',
-    'no-underscore-dangle': 'off',
     'typescript/consistent-return': 'off',
     'typescript/no-floating-promises': 'off',
     'typescript/no-redundant-type-constituents': 'off',

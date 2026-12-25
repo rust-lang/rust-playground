@@ -53,7 +53,7 @@ const describeError = (err: FilePathInError | DirInError): React.ReactNode => {
     case 'file-empty-name':
       return 'May not have files with no name';
     default: {
-      const _exhaustive: never = err;
+      err satisfies never;
     }
   }
 };
