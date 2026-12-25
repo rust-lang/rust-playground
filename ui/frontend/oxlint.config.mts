@@ -50,7 +50,6 @@ export default defineConfig({
     'no-underscore-dangle': 'off',
     'no-unused-vars': 'off',
     'no-useless-concat': 'off',
-    'react/exhaustive-effect-dependencies': 'off',
     'react/no-unstable-nested-components': 'off',
     'typescript/consistent-return': 'off',
     'typescript/no-floating-promises': 'off',

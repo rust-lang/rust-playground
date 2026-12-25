@@ -500,12 +500,12 @@ const FileTree: React.FC = () => {
 
   // If someone changes the active file from outside, such as when a
   // file is deleted, update the focus to follow.
-  const focusOnActive = useEffectEvent(() => {
-    if (focus?.absolute !== activeFile?.absolute) {
+  const focusOnActive = useEffectEvent((activeAbsolute: string | undefined) => {
+    if (focus?.absolute !== activeAbsolute) {
       setFocus(activeFile ?? null);
     }
   });
-  useEffect(() => focusOnActive(), [activeFile?.absolute]);
+  useEffect(() => focusOnActive(activeFile?.absolute), [activeFile?.absolute]);
 
   const suggestedFilePath = newFileSuggestion(focus);
   const focusedLabel = focus?.kind === 'file' ? 'file' : 'directory';
