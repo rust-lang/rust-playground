@@ -38,7 +38,7 @@ export const createWebsocketResponse = <T extends string, P extends z.ZodTypeAny
   payloadSchema: P,
 ) => {
   type Payload = z.infer<typeof payloadSchema>;
-  const action = createWebsocketResponseAction<Payload>(type);
+  const action = createWebsocketResponseAction<Payload, T>(type);
   const schema = createWebsocketResponseSchema(action, payloadSchema);
 
   return { action, schema };

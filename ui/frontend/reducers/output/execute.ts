@@ -250,7 +250,7 @@ const dispatchWhenSequenceNumber =
     const sequenceNumber = currentExecutionSequenceNumberSelector(state);
     if (sequenceNumber) {
       const action = cb(sequenceNumber);
-      dispatch(action);
+      dispatch<A>(action);
     }
   };
 
