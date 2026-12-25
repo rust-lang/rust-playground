@@ -1,6 +1,6 @@
 import { isEqual } from 'lodash-es';
 import { configureStore, ThunkAction, Reducer, Store, UnknownAction } from '@reduxjs/toolkit';
-import { BrowserHistory, Location, Path } from 'history';
+import { Action, BrowserHistory, Location, Path } from 'history';
 
 export type PlainOrThunk<St, A extends UnknownAction> = A | ThunkAction<void, St, unknown, A>;
 
@@ -60,7 +60,7 @@ export function createRouter<St, SubSt, A extends UnknownAction>({
 
   // Watch changes to the browser state
   history.listen(({ action, location }) => {
-    if (action === 'POP') {
+    if (action === Action.Pop) {
       dispatchBrowserLocationChange(location);
     }
   });

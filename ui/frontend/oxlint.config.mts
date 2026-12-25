@@ -52,7 +52,6 @@ export default defineConfig({
     'no-shadow': 'off',
     'typescript/no-floating-promises': 'off',
     'typescript/no-unnecessary-type-parameters': 'off',
-    'typescript/no-unsafe-enum-comparison': 'off',
     'typescript/no-unsafe-type-assertion': 'off',
   },
 });
