@@ -22,7 +22,7 @@ interface InitializedStorage {
 }
 
 export function removeVersion<T extends { version?: unknown }>(data: T): Omit<T, 'version'> {
-  const { version, ...rest } = data;
+  const { version: _, ...rest } = data;
   return rest;
 }
 
@@ -100,7 +100,7 @@ function validateStorage(storageFactory: StorageFactory): SimpleStorage {
     const current = storage.getItem(KEY);
     storage.setItem(KEY, current || '');
     return storage;
-  } catch (_e) {
+  } catch {
     console.warn('Unable to store configuration, falling back to non-persistent in-memory storage');
     return new InMemoryStorage();
   }

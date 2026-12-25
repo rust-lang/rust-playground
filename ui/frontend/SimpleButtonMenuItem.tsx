@@ -10,11 +10,7 @@ interface SimpleButtonMenuItemProps extends Button {
   children: React.ReactNode;
 }
 
-const SimpleButtonMenuItem: React.FC<SimpleButtonMenuItemProps> = ({
-  name,
-  children,
-  ...props
-}) => (
+const SimpleButtonMenuItem: React.FC<SimpleButtonMenuItemProps> = ({ children, ...props }) => (
   <MenuItem>
     <button className={styles.container} {...props}>
       {children}
