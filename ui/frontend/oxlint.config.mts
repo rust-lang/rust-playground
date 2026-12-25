@@ -50,7 +50,6 @@ export default defineConfig({
     'typescript/consistent-return': 'off',
     'typescript/no-floating-promises': 'off',
     'typescript/no-redundant-type-constituents': 'off',
-    'typescript/no-unnecessary-type-arguments': 'off',
     'typescript/no-unnecessary-type-parameters': 'off',
     'typescript/no-unsafe-enum-comparison': 'off',
     'typescript/no-unsafe-type-assertion': 'off',

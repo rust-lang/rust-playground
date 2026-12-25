@@ -358,7 +358,7 @@ interface LinkableSectionProps {
   level: React.ElementType;
 }
 
-const Code: React.FC<React.PropsWithChildren<unknown>> = ({ children }) => (
+const Code: React.FC<React.PropsWithChildren> = ({ children }) => (
   <code className={styles.code}>{children}</code>
 );
 

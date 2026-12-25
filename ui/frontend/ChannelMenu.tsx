@@ -62,7 +62,7 @@ const ChannelMenu: React.FC<ChannelMenuProps> = props => {
   );
 };
 
-const Desc: React.FC<React.PropsWithChildren<unknown>> = ({ children }) => (
+const Desc: React.FC<React.PropsWithChildren> = ({ children }) => (
   <p className={styles.description}>{children}</p>
 );
 

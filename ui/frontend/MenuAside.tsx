@@ -2,7 +2,7 @@ import React from 'react';
 
 import * as styles from './MenuAside.module.css';
 
-const MenuAside: React.FC<React.PropsWithChildren<unknown>> = ({ children }) => (
+const MenuAside: React.FC<React.PropsWithChildren> = ({ children }) => (
   <p className={styles.aside}>
     {children}
   </p>
