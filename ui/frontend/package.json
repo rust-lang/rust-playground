@@ -26,8 +26,6 @@
     "zod": "^4.0.14"
   },
   "devDependencies": {
-    "@eslint/compat": "^2.0.0",
-    "@eslint/js": "^9.15.0",
     "@rspack/cli": "^2.1.2",
     "@rspack/core": "^2.1.2",
     "@rstest/core": "^0.12.2",
@@ -41,11 +39,10 @@
     "@types/route-parser": "^0.1.4",
     "autoprefixer": "^10.2.4",
     "compression-rspack-plugin": "^0.2.0",
-    "eslint": "^9.15.0",
-    "eslint-plugin-react": "^7.14.3",
-    "eslint-plugin-react-hooks": "^7.0.0",
     "monaco-editor-webpack-plugin": "^7.0.1",
     "normalize.css": "^8.0.0",
+    "oxlint": "^1.99.0",
+    "oxlint-plugin-eslint": "^1.99.0",
     "postcss": "^8.2.7",
     "postcss-loader": "^8.1.0",
     "postcss-mixins": "^12.1.2",
@@ -58,8 +55,8 @@
     "stylelint-config-standard": "^40.0.0",
     "ts-checker-rspack-plugin": "^1.5.1",
     "ts-essentials": "^10.0.0",
+    "tsrs": "^7.1.0",
     "typescript": "^6.0.0",
-    "typescript-eslint": "^8.15.0",
     "typescript-plugin-css-modules": "^5.0.0"
   },
   "engines": {
@@ -68,8 +65,8 @@
   },
   "scripts": {
     "test": "rstest",
-    "test:lint": "eslint '**/*.tsx' '**/*.ts'",
-    "test:lint:fix": "eslint --fix '**/*.tsx' '**/*.ts'",
+    "test:lint": "oxlint",
+    "test:lint:fix": "oxlint --fix",
     "test:style": "pnpm run test:style:prettier && pnpm run test:style:stylelint",
     "test:style:fix": "pnpm run test:style:prettier:fix && pnpm run test:style:stylelint:fix",
     "test:style:prettier": "prettier --check .",
