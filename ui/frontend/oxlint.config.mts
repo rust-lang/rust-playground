@@ -47,9 +47,12 @@ export default defineConfig({
     // Handled by `noImplicitReturns` in tsconfig.json
     'typescript/consistent-return': 'off',
 
+    // I like shadowing. Too bad there's no "ensure that the shadowing
+    // variable comes from the shadowed variable" setting.
+    'no-shadow': 'off',
+
     // Found during the transition to oxlint; should likely be addressed
     'no-await-in-loop': 'off',
-    'no-shadow': 'off',
     'typescript/no-floating-promises': 'off',
     'typescript/no-unnecessary-type-parameters': 'off',
     'typescript/no-unsafe-type-assertion': 'off',
