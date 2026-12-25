@@ -1,9 +1,7 @@
 import { deserialize } from './local_storage';
 
-type ToJson = Parameters<typeof JSON.stringify>[0];
-
 describe('restoring saved state', () => {
-  const easyDeserialize = (state: string | ToJson) => {
+  const easyDeserialize = (state: any) => {
     if (typeof state === 'string' || state === undefined) {
       return deserialize(state);
     } else {
