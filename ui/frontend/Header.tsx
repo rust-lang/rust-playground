@@ -86,20 +86,20 @@ const ExecuteButton: React.FC = () => {
   );
 };
 
-const BuildMenuButton: React.FC<PortalProps> = ({ menuContainer }) => {
-  const Button: React.FC<ButtonProps> = ({ toggle, ref }) => (
-    <IconButton type="button" title="Select what to build" ref={ref} onClick={toggle}>
-      <MoreOptionsIcon />
-    </IconButton>
-  );
+const BuildMenuButtonInner: React.FC<ButtonProps> = ({ toggle, ref }) => (
+  <IconButton type="button" title="Select what to build" ref={ref} onClick={toggle}>
+    <MoreOptionsIcon />
+  </IconButton>
+);
 
-  return <PopButton Button={Button} Menu={BuildMenu} menuContainer={menuContainer} />;
-};
+const BuildMenuButton: React.FC<PortalProps> = ({ menuContainer }) => (
+  <PopButton Button={BuildMenuButtonInner} Menu={BuildMenu} menuContainer={menuContainer} />
+);
 
-const ModeMenuButton: React.FC<PortalProps> = ({ menuContainer }) => {
+const ModeMenuButtonInner: React.FC<ButtonProps> = ({ toggle, ref }) => {
   const label = useAppSelector(selectors.getModeLabel);
 
-  const Button: React.FC<ButtonProps> = ({ toggle, ref }) => (
+  return (
     <OneButton
       type="button"
       title="Mode &mdash; Choose the optimization level"
@@ -110,14 +110,16 @@ const ModeMenuButton: React.FC<PortalProps> = ({ menuContainer }) => {
       {label}
     </OneButton>
   );
-
-  return <PopButton Button={Button} Menu={ModeMenu} menuContainer={menuContainer} />;
 };
 
-const ChannelMenuButton: React.FC<PortalProps> = ({ menuContainer }) => {
+const ModeMenuButton: React.FC<PortalProps> = ({ menuContainer }) => (
+  <PopButton Button={ModeMenuButtonInner} Menu={ModeMenu} menuContainer={menuContainer} />
+);
+
+const ChannelMenuButtonInner: React.FC<ButtonProps> = ({ toggle, ref }) => {
   const label = useAppSelector(selectors.getChannelLabel);
 
-  const Button: React.FC<ButtonProps> = ({ toggle, ref }) => (
+  return (
     <OneButton
       type="button"
       title="Channel &mdash; Choose the Rust version"
@@ -128,21 +130,29 @@ const ChannelMenuButton: React.FC<PortalProps> = ({ menuContainer }) => {
       {label}
     </OneButton>
   );
-
-  return <PopButton Button={Button} Menu={ChannelMenu} menuContainer={menuContainer} />;
 };
 
-const AdvancedOptionsMenuButton: React.FC<PortalProps> = ({ menuContainer }) => {
+const ChannelMenuButton: React.FC<PortalProps> = ({ menuContainer }) => (
+  <PopButton Button={ChannelMenuButtonInner} Menu={ChannelMenu} menuContainer={menuContainer} />
+);
+
+const AdvancedOptionsButtonInner: React.FC<ButtonProps> = ({ toggle, ref }) => {
   const advancedOptionsSet = useAppSelector(selectors.getAdvancedOptionsSet);
 
-  const Button: React.FC<ButtonProps> = ({ toggle, ref }) => (
+  return (
     <IconButton type="button" title="Advanced compilation flags" ref={ref} onClick={toggle}>
       {advancedOptionsSet ? <MoreOptionsActiveIcon /> : <MoreOptionsIcon />}
     </IconButton>
   );
-
-  return <PopButton Button={Button} Menu={AdvancedOptionsMenu} menuContainer={menuContainer} />;
 };
+
+const AdvancedOptionsMenuButton: React.FC<PortalProps> = ({ menuContainer }) => (
+  <PopButton
+    Button={AdvancedOptionsButtonInner}
+    Menu={AdvancedOptionsMenu}
+    menuContainer={menuContainer}
+  />
+);
 
 const ShareButton: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -155,38 +165,38 @@ const ShareButton: React.FC = () => {
   );
 };
 
-const ToolsMenuButton: React.FC<PortalProps> = ({ menuContainer }) => {
-  const Button: React.FC<ButtonProps> = ({ toggle, ref }) => (
-    <OneButton
-      type="button"
-      title="Run extra tools on the source code"
-      ref={ref}
-      onClick={toggle}
-      iconRight={ExpandableIcon}
-    >
-      Tools
-    </OneButton>
-  );
+const ToolsMenuButtonInner: React.FC<ButtonProps> = ({ toggle, ref }) => (
+  <OneButton
+    type="button"
+    title="Run extra tools on the source code"
+    ref={ref}
+    onClick={toggle}
+    iconRight={ExpandableIcon}
+  >
+    Tools
+  </OneButton>
+);
 
-  return <PopButton Button={Button} Menu={ToolsMenu} menuContainer={menuContainer} />;
-};
+const ToolsMenuButton: React.FC<PortalProps> = ({ menuContainer }) => (
+  <PopButton Button={ToolsMenuButtonInner} Menu={ToolsMenu} menuContainer={menuContainer} />
+);
 
-const ConfigMenuButton: React.FC<PortalProps> = ({ menuContainer }) => {
-  const Button: React.FC<ButtonProps> = ({ toggle, ref }) => (
-    <OneButton
-      type="button"
-      title="Show the configuration options"
-      ref={ref}
-      onClick={toggle}
-      iconLeft={ConfigIcon}
-      iconRight={ExpandableIcon}
-    >
-      Config
-    </OneButton>
-  );
+const ConfigMenuButtonInner: React.FC<ButtonProps> = ({ toggle, ref }) => (
+  <OneButton
+    type="button"
+    title="Show the configuration options"
+    ref={ref}
+    onClick={toggle}
+    iconLeft={ConfigIcon}
+    iconRight={ExpandableIcon}
+  >
+    Config
+  </OneButton>
+);
 
-  return <PopButton Button={Button} Menu={ConfigMenu} menuContainer={menuContainer} />;
-};
+const ConfigMenuButton: React.FC<PortalProps> = ({ menuContainer }) => (
+  <PopButton Button={ConfigMenuButtonInner} Menu={ConfigMenu} menuContainer={menuContainer} />
+);
 
 const HelpButton: React.FC = () => (
   <IconLink title="View help" action={navigateToHelp}>
