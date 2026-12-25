@@ -7,6 +7,8 @@
 
     "types": ["@rstest/core/globals"],
 
+    "noImplicitReturns": true,
+
     // No need for us to output anything
     "sourceMap": false,
     "declaration": false,

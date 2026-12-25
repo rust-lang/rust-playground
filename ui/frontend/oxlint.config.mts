@@ -44,10 +44,12 @@ export default defineConfig({
 
     'react/jsx-boolean-value': ['error', 'never'],
 
+    // Handled by `noImplicitReturns` in tsconfig.json
+    'typescript/consistent-return': 'off',
+
     // Found during the transition to oxlint; should likely be addressed
     'no-await-in-loop': 'off',
     'no-shadow': 'off',
-    'typescript/consistent-return': 'off',
     'typescript/no-floating-promises': 'off',
     'typescript/no-unnecessary-type-parameters': 'off',
     'typescript/no-unsafe-enum-comparison': 'off',

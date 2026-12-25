@@ -54,6 +54,7 @@ const describeError = (err: FilePathInError | DirInError): React.ReactNode => {
       return 'May not have files with no name';
     default: {
       err satisfies never;
+      throw new Error('unreachable');
     }
   }
 };
