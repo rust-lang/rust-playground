@@ -279,12 +279,10 @@ export const wasmLikelyToWork = createSelector(
     return crateType === 'cdylib';
   });
 
-export const getModeLabel = (state: State) => {
-  const { configuration: { mode } } = state;
-  return `${mode}`;
-};
+export const getModeLabel = (state: State) =>
+  state.configuration.mode;
 
-export const getChannelLabel = createSelector(channelSelector, (channel) => `${channel}`);
+export const getChannelLabel = channelSelector;
 
 export const isEditionDefault = createSelector(
   editionSelector,
