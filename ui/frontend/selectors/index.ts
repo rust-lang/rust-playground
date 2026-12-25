@@ -55,7 +55,7 @@ export const linearizeCode = (code: Code) => {
   } else {
     const f = [...code];
     f.sort((a, b) => a.name.localeCompare(b.name));
-    return f.reduce((acc, f) => acc + `// ${f.name}` + '\n\n' + f.content + '\n', '');
+    return f.reduce((acc, f) => `${acc}// ${f.name}\n\n${f.content}\n`, '');
   }
 };
 

@@ -49,7 +49,6 @@ export default defineConfig({
     'no-shadow': 'off',
     'no-underscore-dangle': 'off',
     'no-unused-vars': 'off',
-    'no-useless-concat': 'off',
     'typescript/consistent-return': 'off',
     'typescript/no-floating-promises': 'off',
     'typescript/no-redundant-type-constituents': 'off',
