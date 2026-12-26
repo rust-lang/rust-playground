@@ -10,11 +10,7 @@ node_modules
 *.scss
 
 # Remove these files when we touch them for other reasons
-ChannelMenu.tsx
-ConfigMenu.tsx
-Help.tsx
 Icon.tsx
-MenuAside.tsx
 MenuGroup.tsx
 ModeMenu.tsx
 Output.tsx

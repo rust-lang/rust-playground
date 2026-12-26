@@ -1,13 +1,15 @@
 /* global ACE_KEYBINDINGS:false, ACE_THEMES:false */
-
 import React from 'react';
 
 import { Either as EitherConfig, Select as SelectConfig } from './ConfigElement';
+import MenuAside from './MenuAside';
 import MenuGroup from './MenuGroup';
 import SimpleButtonMenuItem from './SimpleButtonMenuItem';
+import { preserveContentAndChangeFileView } from './actions';
 import { useAppDispatch, useAppSelector } from './hooks';
 import * as client from './reducers/client';
 import * as config from './reducers/configuration';
+import * as selectors from './selectors';
 import {
   AssemblyFlavor,
   DemangleAssembly,
@@ -18,15 +20,14 @@ import {
   ProcessAssembly,
   Theme,
 } from './types';
-import * as selectors from './selectors';
-import MenuAside from './MenuAside';
-import { preserveContentAndChangeFileView } from './actions';
 
-const MONACO_THEMES = [
-  'vs', 'vs-dark', 'vscode-dark-plus',
-];
+const MONACO_THEMES = ['vs', 'vs-dark', 'vscode-dark-plus'];
 
-const MultifileAside = () => <MenuAside>All files will be prefixed with their name and concatenated if <code>Single</code> is selected.</MenuAside>;
+const MultifileAside = () => (
+  <MenuAside>
+    All files will be prefixed with their name and concatenated if <code>Single</code> is selected.
+  </MenuAside>
+);
 
 const MultifileConfig: React.FC = () => {
   'use memo';
@@ -40,7 +41,7 @@ const MultifileConfig: React.FC = () => {
     return null;
   }
 
-  const aside = (fileView === FileView.Multiple) ? <MultifileAside /> : undefined;
+  const aside = fileView === FileView.Multiple ? <MultifileAside /> : undefined;
 
   return (
     <EitherConfig
@@ -50,9 +51,10 @@ const MultifileConfig: React.FC = () => {
       a={FileView.Single}
       b={FileView.Multiple}
       value={fileView}
-      onChange={(v) => dispatch(preserveContentAndChangeFileView(v))} />
+      onChange={(v) => dispatch(preserveContentAndChangeFileView(v))}
+    />
   );
-}
+};
 
 const ConfigMenu: React.FC = () => {
   'use memo';
@@ -102,7 +104,8 @@ const ConfigMenu: React.FC = () => {
               a={PairCharacters.Enabled}
               b={PairCharacters.Disabled}
               value={pairCharacters}
-              onChange={(p) => dispatch(config.changePairCharacters(p))} />
+              onChange={(p) => dispatch(config.changePairCharacters(p))}
+            />
           </>
         )}
         {editorStyle === Editor.Monaco && (
@@ -150,7 +153,8 @@ const ConfigMenu: React.FC = () => {
           aLabel="AT&T"
           bLabel="Intel"
           value={assemblyFlavor}
-          onChange={(a) => dispatch(config.changeAssemblyFlavor(a))} />
+          onChange={(a) => dispatch(config.changeAssemblyFlavor(a))}
+        />
 
         <EitherConfig
           id="assembly-symbols"
