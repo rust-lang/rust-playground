@@ -53,6 +53,5 @@ export default defineConfig({
 
     // Found during the transition to oxlint; should likely be addressed
     'typescript/no-floating-promises': 'off',
-    'typescript/no-unsafe-type-assertion': 'off',
   },
 });

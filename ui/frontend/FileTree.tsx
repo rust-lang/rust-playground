@@ -354,6 +354,8 @@ const Paths: React.FC<PathsProps> = ({ paths }) => {
   const kids = paths.map((p) => {
     const child = p.kind === 'file' ? <FilePath path={p} /> : <DirPath path={p} />;
 
+    // No great way to do type-safe CSS properties
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
     const style = { '--depth': p.parentNames.length } as React.CSSProperties;
 
     return (

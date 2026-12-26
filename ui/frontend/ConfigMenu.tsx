@@ -77,28 +77,24 @@ const ConfigMenu: React.FC = () => {
         <SelectConfig
           name="Editor"
           value={editorStyle}
+          options={[Editor.Simple, Editor.Ace, Editor.Monaco].map((k) => [k, k])}
           onChange={(e) => dispatch(config.changeEditor(e))}
-        >
-          {[Editor.Simple, Editor.Ace, Editor.Monaco]
-            .map(k => <option key={k} value={k}>{k}</option>)}
-        </SelectConfig>
+        />
         {editorStyle === Editor.Ace && (
           <>
             <SelectConfig
               name="Keybinding"
               value={keybinding}
+              options={ACE_KEYBINDINGS.map((k) => [k, k])}
               onChange={(k) => dispatch(config.changeKeybinding(k))}
-            >
-              {ACE_KEYBINDINGS.map(k => <option key={k} value={k}>{k}</option>)}
-            </SelectConfig>
+            />
 
             <SelectConfig
               name="Theme"
               value={aceTheme}
+              options={ACE_THEMES.map((t) => [t, t])}
               onChange={(t) => dispatch(config.changeAceTheme(t))}
-            >
-              {ACE_THEMES.map(t => <option key={t} value={t}>{t}</option>)}
-            </SelectConfig>
+            />
 
             <EitherConfig
               id="editor-pair-characters"
@@ -114,30 +110,35 @@ const ConfigMenu: React.FC = () => {
             <SelectConfig
               name="Theme"
               value={monacoTheme}
+              options={MONACO_THEMES.map((t) => [t, t])}
               onChange={(t) => dispatch(config.changeMonacoTheme(t))}
-            >
-              {MONACO_THEMES.map(t => <option key={t} value={t}>{t}</option>)}
-            </SelectConfig>
+            />
           </>
         )}
       </MenuGroup>
 
       <MenuGroup title="UI">
-        <SelectConfig name="Theme" value={theme} onChange={(t) => dispatch(config.changeTheme(t))}>
-          <option value={Theme.System}>System</option>
-          <option value={Theme.Light}>Light</option>
-          <option value={Theme.Dark}>Dark</option>
-        </SelectConfig>
+        <SelectConfig
+          name="Theme"
+          value={theme}
+          options={[
+            [Theme.System, 'System'],
+            [Theme.Light, 'Light'],
+            [Theme.Dark, 'Dark'],
+          ]}
+          onChange={(t) => dispatch(config.changeTheme(t))}
+        />
 
         <SelectConfig
           name="Orientation"
           value={orientation}
+          options={[
+            [Orientation.Automatic, 'Automatic'],
+            [Orientation.Horizontal, 'Horizontal'],
+            [Orientation.Vertical, 'Vertical'],
+          ]}
           onChange={(o) => dispatch(config.changeOrientation(o))}
-        >
-          <option value={Orientation.Automatic}>Automatic</option>
-          <option value={Orientation.Horizontal}>Horizontal</option>
-          <option value={Orientation.Vertical}>Vertical</option>
-        </SelectConfig>
+        />
       </MenuGroup>
 
       <MenuGroup title="Assembly">
