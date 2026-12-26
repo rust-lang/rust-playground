@@ -29,7 +29,7 @@
     "@rspack/cli": "^2.1.2",
     "@rspack/core": "^2.1.2",
     "@rstest/core": "^1.0.0",
-    "@trivago/prettier-plugin-sort-imports": "^6.0.0",
+    "@trivago/prettier-plugin-sort-imports": "^7.0.0",
     "@types/common-tags": "^1.8.1",
     "@types/lodash-es": "^4.17.6",
     "@types/prismjs": "^1.26.0",

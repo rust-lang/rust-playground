@@ -79,8 +79,8 @@ importers:
         specifier: ^1.0.0
         version: 1.0.0
       '@trivago/prettier-plugin-sort-imports':
-        specifier: ^6.0.0
-        version: 6.1.2(prettier@3.10.3)
+        specifier: ^7.0.0
+        version: 7.0.0(prettier@3.10.3)
       '@types/common-tags':
         specifier: ^1.8.1
         version: 1.8.4
@@ -782,12 +782,12 @@ packages:
   '@swc/helpers@0.5.24':
     resolution: {integrity: sha512-6tcXo4kA8HgGO7AVmawB57RYi/piBPYVHVcO6dXjX+SZw8GoHmi262sp4v2Ha2kNP9Cx84qei27yT+fjS1lxgg==}
 
-  '@trivago/prettier-plugin-sort-imports@6.1.2':
-    resolution: {integrity: sha512-655qf8TVMu+KqTYMnw0b+2pDZ4oXDYeyOTvLy5XZjqd7drLb9KgYG/Dcy1+lrMvfvjSEQazakMvP8HN0bznUvA==}
+  '@trivago/prettier-plugin-sort-imports@7.0.0':
+    resolution: {integrity: sha512-2VKIMHq4BdSXW8599MhXWDT4C2VL9DAwYOkWywd9sGuEpZJ/ICzZ2giP4jGuS2L9i1ztbw04+LDKkEmVYKc4nA==}
     engines: {node: '>= 20'}
     peerDependencies:
       '@vue/compiler-sfc': 3.x
-      prettier: 2.x - 3.x
+      prettier: 3.x
       prettier-plugin-ember-template-tag: '>= 2.0.0'
       prettier-plugin-svelte: 3.x || 4.x
       svelte: 4.x || 5.x
@@ -2482,7 +2482,7 @@ snapshots:
 
   '@swc/helpers@0.5.24': {}
 
-  '@trivago/prettier-plugin-sort-imports@6.1.2(prettier@3.10.3)':
+  '@trivago/prettier-plugin-sort-imports@7.0.0(prettier@3.10.3)':
     dependencies:
       '@babel/generator': 7.29.21
       '@babel/parser': 7.29.21
