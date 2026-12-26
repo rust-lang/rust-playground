@@ -52,7 +52,6 @@ export default defineConfig({
     'no-shadow': 'off',
 
     // Found during the transition to oxlint; should likely be addressed
-    'no-await-in-loop': 'off',
     'typescript/no-floating-promises': 'off',
     'typescript/no-unsafe-type-assertion': 'off',
   },
