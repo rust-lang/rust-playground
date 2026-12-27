@@ -131,6 +131,8 @@ const makeStyleFromPixels = (cssProps: [string, number | undefined][]): React.CS
   const massagedProps = cssProps
     .filter(([_k, v]) => v !== undefined)
     .map(([k, v]) => [k, `${v}px`]);
+  // No great way to do type-safe CSS properties
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
   return Object.fromEntries(massagedProps) as React.CSSProperties;
 };
 

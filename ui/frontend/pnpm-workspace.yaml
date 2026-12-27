@@ -1,5 +1,4 @@
 allowBuilds:
-  '@parcel/watcher': false
   tree-sitter-rust: false
 permissions:
   '@reduxjs/toolkit':

@@ -43,14 +43,15 @@ const AdvancedOptionsMenu: React.FC = () => {
         <SelectConfig
           name="Edition"
           value={edition}
+          options={[
+            [Edition.Rust2015, '2015'],
+            [Edition.Rust2018, '2018'],
+            [Edition.Rust2021, '2021'],
+            [Edition.Rust2024, '2024'],
+          ]}
           isDefault={isEditionDefault}
           onChange={changeEdition}
-        >
-          <option value={Edition.Rust2015}>2015</option>
-          <option value={Edition.Rust2018}>2018</option>
-          <option value={Edition.Rust2021}>2021</option>
-          <option value={Edition.Rust2024}>2024</option>
-        </SelectConfig>
+        />
 
         <EitherConfig
           id="backtrace"

@@ -55,7 +55,7 @@ export const linearizeCode = (code: Code) => {
   } else {
     const f = [...code];
     f.sort((a, b) => a.name.localeCompare(b.name));
-    return f.reduce((acc, f) => acc + `// ${f.name}` + '\n\n' + f.content + '\n', '');
+    return f.reduce((acc, f) => `${acc}// ${f.name}\n\n${f.content}\n`, '');
   }
 };
 
@@ -279,12 +279,10 @@ export const wasmLikelyToWork = createSelector(
     return crateType === 'cdylib';
   });
 
-export const getModeLabel = (state: State) => {
-  const { configuration: { mode } } = state;
-  return `${mode}`;
-};
+export const getModeLabel = (state: State) =>
+  state.configuration.mode;
 
-export const getChannelLabel = createSelector(channelSelector, (channel) => `${channel}`);
+export const getChannelLabel = channelSelector;
 
 export const isEditionDefault = createSelector(
   editionSelector,

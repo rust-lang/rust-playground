@@ -2,11 +2,10 @@ import React, { Fragment, useCallback } from 'react';
 
 import MenuGroup from './MenuGroup';
 import SelectOne from './SelectOne';
-
+import { useAppDispatch, useAppSelector } from './hooks';
 import * as config from './reducers/configuration';
 import * as selectors from './selectors';
 import { Channel } from './types';
-import { useAppDispatch, useAppSelector } from './hooks';
 
 import * as styles from './ChannelMenu.module.css';
 
@@ -14,7 +13,7 @@ interface ChannelMenuProps {
   close: () => void;
 }
 
-const ChannelMenu: React.FC<ChannelMenuProps> = props => {
+const ChannelMenu: React.FC<ChannelMenuProps> = (props) => {
   const channel = useAppSelector((state) => state.configuration.channel);
   const stableVersion = useAppSelector(selectors.stableVersionText);
   const betaVersion = useAppSelector(selectors.betaVersionText);
@@ -23,10 +22,13 @@ const ChannelMenu: React.FC<ChannelMenuProps> = props => {
   const nightlyVersionDetails = useAppSelector(selectors.nightlyVersionDetailsText);
 
   const dispatch = useAppDispatch();
-  const changeChannel = useCallback((channel: Channel) => {
-    dispatch(config.changeChannel(channel));
-    props.close();
-  }, [dispatch, props]);
+  const changeChannel = useCallback(
+    (channel: Channel) => {
+      dispatch(config.changeChannel(channel));
+      props.close();
+    },
+    [dispatch, props],
+  );
 
   return (
     <Fragment>
@@ -62,7 +64,7 @@ const ChannelMenu: React.FC<ChannelMenuProps> = props => {
   );
 };
 
-const Desc: React.FC<React.PropsWithChildren<unknown>> = ({ children }) => (
+const Desc: React.FC<React.PropsWithChildren> = ({ children }) => (
   <p className={styles.description}>{children}</p>
 );
 

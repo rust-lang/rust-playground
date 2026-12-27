@@ -43,12 +43,12 @@ class CodeByteOffsets {
 }
 
 class SimpleEditor extends React.PureComponent<CommonEditorProps> {
-  private _editor: HTMLTextAreaElement | null = null;
+  private editor: HTMLTextAreaElement | null = null;
 
   private onChange: React.ChangeEventHandler<HTMLTextAreaElement> = (e) =>
     this.props.onEditCode(e.target.value);
   private trackEditor: React.RefCallback<HTMLTextAreaElement> = (component) => {
-    this._editor = component;
+    this.editor = component;
   };
   private onKeyDown: React.KeyboardEventHandler<HTMLTextAreaElement> = (e) => {
     if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
@@ -79,7 +79,7 @@ class SimpleEditor extends React.PureComponent<CommonEditorProps> {
   }
 
   private gotoPosition(oldPosition: Position, newPosition: Position) {
-    const editor = this._editor;
+    const editor = this.editor;
 
     if (!newPosition || !editor) {
       return;
@@ -96,7 +96,7 @@ class SimpleEditor extends React.PureComponent<CommonEditorProps> {
   }
 
   private setSelection(oldSelection: Selection, newSelection: Selection) {
-    const editor = this._editor;
+    const editor = this.editor;
 
     if (!newSelection || !newSelection.start || !newSelection.end || !editor) {
       return;

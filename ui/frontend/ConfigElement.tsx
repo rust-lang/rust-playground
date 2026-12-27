@@ -49,23 +49,31 @@ export const Either = <T extends string>({
 );
 
 interface SelectProps<T extends string> extends ConfigElementProps {
-  children: React.ReactNode;
   value: T;
+  options: [T, string][];
   onChange: (_: T) => void;
 }
 
-export const Select = <T extends string>({
-  value,
-  onChange,
-  children,
-  ...rest
-}: SelectProps<T>) => (
-  <ConfigElement {...rest}>
-    <select className={styles.select} value={value} onChange={(e) => onChange(e.target.value as T)}>
-      {children}
-    </select>
-  </ConfigElement>
-);
+export const Select = <T extends string>({ value, onChange, options, ...rest }: SelectProps<T>) => {
+  const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    let opt = options.find(([v, _l]) => v === e.target.value);
+    if (opt?.[0]) {
+      onChange(opt[0]);
+    }
+  };
+
+  return (
+    <ConfigElement {...rest}>
+      <select className={styles.select} value={value} onChange={handleChange}>
+        {options.map(([value, label]) => (
+          <option key={value} value={value}>
+            {label}
+          </option>
+        ))}
+      </select>
+    </ConfigElement>
+  );
+};
 
 interface ConfigElementProps {
   children?: React.ReactNode;

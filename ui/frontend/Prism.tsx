@@ -9,21 +9,21 @@ interface PrismProps {
 }
 
 const Prism: React.FC<PrismProps> = ({ children, language, className = '' }) => {
-  const element = useRef(null);
+  const element = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     if (!element.current) {
       return;
     }
 
+    element.current.textContent = children ?? null;
+    element.current.className = `${className} language-${language}`;
     RealPrism.highlightElement(element.current);
-  }, [element, children, language]);
+  }, [element, children, className, language]);
 
   return (
     <pre>
-      <code ref={element} className={`${className} language-${language}`}>
-        {children}
-      </code>
+      <code ref={element} />
     </pre>
   );
 };

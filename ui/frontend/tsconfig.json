@@ -1,33 +1,31 @@
 {
-  // Visit https://aka.ms/tsconfig to read more about this file
+  "extends": "./tsconfig-7.1.2.json",
+
   "compilerOptions": {
-    // Environment Settings
-    // See also https://aka.ms/tsconfig/module
     "module": "esnext",
     "moduleResolution": "bundler",
-    "esModuleInterop": true,
-    "target": "esnext",
+
     "types": ["@rstest/core/globals"],
 
-    // Other Outputs
-    "sourceMap": true,
+    "noImplicitReturns": true,
 
-    // Stricter Typechecking Options
-    // "noUncheckedIndexedAccess": true,
-    // "exactOptionalPropertyTypes": true,
+    // No need for us to output anything
+    "sourceMap": false,
+    "declaration": false,
+    "declarationMap": false,
 
-    // Recommended Options
-    "strict": true,
-    "jsx": "preserve",
-    // "verbatimModuleSyntax": true,
-    "isolatedModules": true,
-    "noUncheckedSideEffectImports": true,
-    "moduleDetection": "force",
-    "skipLibCheck": true,
-    "forceConsistentCasingInFileNames": true,
+    // Would like to have these be enabled, but can't yet.
+    "verbatimModuleSyntax": false,
+    "noUncheckedIndexedAccess": false,
+    "exactOptionalPropertyTypes": false,
+  },
 
-    "plugins": [
-      { "name": "typescript-plugin-css-modules" },
-    ],
-  }
+  "contentMappers": [
+    {
+      "package": "css-modules-content-mapper",
+      "options": {
+        // Optional options…
+      },
+    },
+  ],
 }

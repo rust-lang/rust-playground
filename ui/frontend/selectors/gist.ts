@@ -88,7 +88,8 @@ export const textChangedSinceShareSelector = createSelector(
   },
 );
 
-const codeBlock = (code: string, language = '') => '```' + language + `\n${code}\n` + '```';
+const fence = '```';
+const codeBlock = (code: string, language = '') => `${fence}${language}\n${code}\n${fence}`;
 
 const maybeOutput = (code: string | undefined, whenPresent: (_: string) => void) => {
   if (code && code.length !== 0) {

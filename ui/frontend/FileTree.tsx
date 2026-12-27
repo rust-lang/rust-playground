@@ -53,7 +53,8 @@ const describeError = (err: FilePathInError | DirInError): React.ReactNode => {
     case 'file-empty-name':
       return 'May not have files with no name';
     default: {
-      const _exhaustive: never = err;
+      err satisfies never;
+      throw new Error('unreachable');
     }
   }
 };
@@ -353,6 +354,8 @@ const Paths: React.FC<PathsProps> = ({ paths }) => {
   const kids = paths.map((p) => {
     const child = p.kind === 'file' ? <FilePath path={p} /> : <DirPath path={p} />;
 
+    // No great way to do type-safe CSS properties
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
     const style = { '--depth': p.parentNames.length } as React.CSSProperties;
 
     return (
@@ -500,12 +503,12 @@ const FileTree: React.FC = () => {
 
   // If someone changes the active file from outside, such as when a
   // file is deleted, update the focus to follow.
-  const focusOnActive = useEffectEvent(() => {
-    if (focus?.absolute !== activeFile?.absolute) {
+  const focusOnActive = useEffectEvent((activeAbsolute: string | undefined) => {
+    if (focus?.absolute !== activeAbsolute) {
       setFocus(activeFile ?? null);
     }
   });
-  useEffect(() => focusOnActive(), [activeFile?.absolute]);
+  useEffect(() => focusOnActive(activeFile?.absolute), [activeFile?.absolute]);
 
   const suggestedFilePath = newFileSuggestion(focus);
   const focusedLabel = focus?.kind === 'file' ? 'file' : 'directory';

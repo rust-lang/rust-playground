@@ -1,13 +1,15 @@
 /* global ACE_KEYBINDINGS:false, ACE_THEMES:false */
-
 import React from 'react';
 
 import { Either as EitherConfig, Select as SelectConfig } from './ConfigElement';
+import MenuAside from './MenuAside';
 import MenuGroup from './MenuGroup';
 import SimpleButtonMenuItem from './SimpleButtonMenuItem';
+import { preserveContentAndChangeFileView } from './actions';
 import { useAppDispatch, useAppSelector } from './hooks';
 import * as client from './reducers/client';
 import * as config from './reducers/configuration';
+import * as selectors from './selectors';
 import {
   AssemblyFlavor,
   DemangleAssembly,
@@ -18,15 +20,14 @@ import {
   ProcessAssembly,
   Theme,
 } from './types';
-import * as selectors from './selectors';
-import MenuAside from './MenuAside';
-import { preserveContentAndChangeFileView } from './actions';
 
-const MONACO_THEMES = [
-  'vs', 'vs-dark', 'vscode-dark-plus',
-];
+const MONACO_THEMES = ['vs', 'vs-dark', 'vscode-dark-plus'];
 
-const MultifileAside = () => <MenuAside>All files will be prefixed with their name and concatenated if <code>Single</code> is selected.</MenuAside>;
+const MultifileAside = () => (
+  <MenuAside>
+    All files will be prefixed with their name and concatenated if <code>Single</code> is selected.
+  </MenuAside>
+);
 
 const MultifileConfig: React.FC = () => {
   'use memo';
@@ -40,7 +41,7 @@ const MultifileConfig: React.FC = () => {
     return null;
   }
 
-  const aside = (fileView === FileView.Multiple) ? <MultifileAside /> : undefined;
+  const aside = fileView === FileView.Multiple ? <MultifileAside /> : undefined;
 
   return (
     <EitherConfig
@@ -50,9 +51,10 @@ const MultifileConfig: React.FC = () => {
       a={FileView.Single}
       b={FileView.Multiple}
       value={fileView}
-      onChange={(v) => dispatch(preserveContentAndChangeFileView(v))} />
+      onChange={(v) => dispatch(preserveContentAndChangeFileView(v))}
+    />
   );
-}
+};
 
 const ConfigMenu: React.FC = () => {
   'use memo';
@@ -77,28 +79,24 @@ const ConfigMenu: React.FC = () => {
         <SelectConfig
           name="Editor"
           value={editorStyle}
+          options={[Editor.Simple, Editor.Ace, Editor.Monaco].map((k) => [k, k])}
           onChange={(e) => dispatch(config.changeEditor(e))}
-        >
-          {[Editor.Simple, Editor.Ace, Editor.Monaco]
-            .map(k => <option key={k} value={k}>{k}</option>)}
-        </SelectConfig>
+        />
         {editorStyle === Editor.Ace && (
           <>
             <SelectConfig
               name="Keybinding"
               value={keybinding}
+              options={ACE_KEYBINDINGS.map((k) => [k, k])}
               onChange={(k) => dispatch(config.changeKeybinding(k))}
-            >
-              {ACE_KEYBINDINGS.map(k => <option key={k} value={k}>{k}</option>)}
-            </SelectConfig>
+            />
 
             <SelectConfig
               name="Theme"
               value={aceTheme}
+              options={ACE_THEMES.map((t) => [t, t])}
               onChange={(t) => dispatch(config.changeAceTheme(t))}
-            >
-              {ACE_THEMES.map(t => <option key={t} value={t}>{t}</option>)}
-            </SelectConfig>
+            />
 
             <EitherConfig
               id="editor-pair-characters"
@@ -106,7 +104,8 @@ const ConfigMenu: React.FC = () => {
               a={PairCharacters.Enabled}
               b={PairCharacters.Disabled}
               value={pairCharacters}
-              onChange={(p) => dispatch(config.changePairCharacters(p))} />
+              onChange={(p) => dispatch(config.changePairCharacters(p))}
+            />
           </>
         )}
         {editorStyle === Editor.Monaco && (
@@ -114,30 +113,35 @@ const ConfigMenu: React.FC = () => {
             <SelectConfig
               name="Theme"
               value={monacoTheme}
+              options={MONACO_THEMES.map((t) => [t, t])}
               onChange={(t) => dispatch(config.changeMonacoTheme(t))}
-            >
-              {MONACO_THEMES.map(t => <option key={t} value={t}>{t}</option>)}
-            </SelectConfig>
+            />
           </>
         )}
       </MenuGroup>
 
       <MenuGroup title="UI">
-        <SelectConfig name="Theme" value={theme} onChange={(t) => dispatch(config.changeTheme(t))}>
-          <option value={Theme.System}>System</option>
-          <option value={Theme.Light}>Light</option>
-          <option value={Theme.Dark}>Dark</option>
-        </SelectConfig>
+        <SelectConfig
+          name="Theme"
+          value={theme}
+          options={[
+            [Theme.System, 'System'],
+            [Theme.Light, 'Light'],
+            [Theme.Dark, 'Dark'],
+          ]}
+          onChange={(t) => dispatch(config.changeTheme(t))}
+        />
 
         <SelectConfig
           name="Orientation"
           value={orientation}
+          options={[
+            [Orientation.Automatic, 'Automatic'],
+            [Orientation.Horizontal, 'Horizontal'],
+            [Orientation.Vertical, 'Vertical'],
+          ]}
           onChange={(o) => dispatch(config.changeOrientation(o))}
-        >
-          <option value={Orientation.Automatic}>Automatic</option>
-          <option value={Orientation.Horizontal}>Horizontal</option>
-          <option value={Orientation.Vertical}>Vertical</option>
-        </SelectConfig>
+        />
       </MenuGroup>
 
       <MenuGroup title="Assembly">
@@ -149,7 +153,8 @@ const ConfigMenu: React.FC = () => {
           aLabel="AT&T"
           bLabel="Intel"
           value={assemblyFlavor}
-          onChange={(a) => dispatch(config.changeAssemblyFlavor(a))} />
+          onChange={(a) => dispatch(config.changeAssemblyFlavor(a))}
+        />
 
         <EitherConfig
           id="assembly-symbols"

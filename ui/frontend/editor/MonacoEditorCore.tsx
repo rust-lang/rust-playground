@@ -12,6 +12,9 @@ import * as styles from './Editor.module.css';
 
 async function remeasureFontWhenReady(fonts: FontFaceSet, font: string) {
   while (!fonts.check(font)) {
+    // TODO: This should perhaps just use `fonts.load` instead of the
+    // loop thing? What's actually loading this font?
+    // oxlint-disable-next-line no-await-in-loop
     await fonts.ready;
   }
 
