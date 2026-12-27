@@ -12,6 +12,38 @@ interface ConfigureRustErrorsArgs {
   reExecuteWithBacktrace: () => void;
 }
 
+function shouldActivateLink(e: MouseEvent, link: HTMLAnchorElement): boolean {
+  if (e.defaultPrevented || e.button !== 0) {
+    return false;
+  }
+
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) {
+    return false;
+  }
+
+  // Ignore pointer clicks that produced a text selection (for example, holding
+  // Alt to select text inside a link and releasing Alt before mouseup), while
+  // still allowing keyboard activation (detail === 0).
+  if (e.detail !== 0) {
+    const selection = link.ownerDocument.getSelection();
+    if (selection && !selection.isCollapsed) {
+      return false;
+    }
+  }
+
+  return true;
+}
+
+function attachLinkClickHandler(link: HTMLAnchorElement, action: () => void) {
+  link.onclick = (e) => {
+    const shouldActivate = shouldActivateLink(e, link);
+    e.preventDefault();
+    if (shouldActivate) {
+      action();
+    }
+  };
+}
+
 export function configureRustErrors({
   enableFeatureGate,
   getChannel,
@@ -157,15 +189,14 @@ export function configureRustErrors({
     Array.from(links).forEach(link => {
       if (link instanceof HTMLAnchorElement) {
         const { file, line, col } = link.dataset;
-        link.onclick = e => {
-          e.preventDefault();
+        attachLinkClickHandler(link, () => {
           if (file) {
             activateFile(file);
           }
           if (line && col) {
             gotoPosition(makePosition(line, col));
           }
-        };
+        });
       }
     });
 
@@ -173,33 +204,30 @@ export function configureRustErrors({
     Array.from(importSuggestions).forEach(link => {
       if (link instanceof HTMLAnchorElement) {
         const { suggestion } = link.dataset;
-        link.onclick = (e) => {
-          e.preventDefault();
+        attachLinkClickHandler(link, () => {
           addImport(suggestion + '\n');
-        };
+        });
       }
     });
 
     const featureGateEnablers = env.element.querySelectorAll('.feature-gate');
     Array.from(featureGateEnablers).forEach(link => {
       if (link instanceof HTMLAnchorElement) {
-        link.onclick = e => {
-          e.preventDefault();
+        attachLinkClickHandler(link, () => {
           if (link.dataset.featureGate) {
             enableFeatureGate(link.dataset.featureGate);
             gotoPosition(makePosition(1, 1));
           }
-        };
+        });
       }
     });
 
     const backtraceEnablers = env.element.querySelectorAll('.backtrace-enable');
     Array.from(backtraceEnablers).forEach(link => {
       if (link instanceof HTMLAnchorElement) {
-        link.onclick = e => {
-          e.preventDefault();
+        attachLinkClickHandler(link, () => {
           reExecuteWithBacktrace();
-        };
+        });
       }
     });
 
@@ -211,10 +239,9 @@ export function configureRustErrors({
           const start = makePosition(startLine, startCol);
           const end = makePosition(endLine, endCol);
 
-          link.onclick = e => {
-            e.preventDefault();
+          attachLinkClickHandler(link, () => {
             selectText(start, end);
-          };
+          });
         }
       }
     });
