@@ -1,13 +1,22 @@
-import { editCode } from '../actions';
+import { editCode, indexPageLoad } from '../actions';
 import { changeFileView } from '../reducers/configuration';
 import { featureFlagsForceEnableAll } from '../reducers/featureFlags';
 import { activateFile, createFile, deleteFile, renameFile } from '../reducers/files';
+import { override } from '../reducers/globalConfiguration';
 import { performGistLoad } from '../reducers/output/gist';
 import { reduceAll } from '../testReducer';
-import { Channel, Code, Edition, Mode } from '../types';
-import { textChangedSinceShareSelector } from './gist';
+import {
+  Channel,
+  Code,
+  Edition,
+  Mode,
+  PrimaryAction,
+  PrimaryActionAuto,
+  PrimaryActionCore,
+} from '../types';
+import { codeUrlSelector, permalinkSelector, textChangedSinceShareSelector } from './gist';
 
-const gistLoad = (code: Code) => {
+const gistLoad = (code: Code, primaryAction: PrimaryAction = PrimaryActionAuto.Auto) => {
   const arg = {
     id: 'id',
     url: 'url',
@@ -17,9 +26,37 @@ const gistLoad = (code: Code) => {
     channel: Channel.Stable,
     mode: Mode.Debug,
     edition: Edition.Rust2018,
+    primaryAction,
   };
   return performGistLoad.fulfilled(arg, 'request-id', arg);
 };
+
+describe('sharing the primary action', () => {
+  const setBaseUrl = override(JSON.stringify({ baseUrl: 'https://play.rust-lang.org/' }));
+
+  test('includes the selected action in both share links', () => {
+    const state = reduceAll([setBaseUrl, gistLoad('code', PrimaryActionCore.Mir)]);
+    expect(new URL(permalinkSelector(state)).searchParams.get('action')).toBe('mir');
+    expect(new URL(codeUrlSelector(state)).searchParams.get('action')).toBe('mir');
+  });
+
+  test('automatic mode does not need an action parameter', () => {
+    const state = reduceAll([setBaseUrl, gistLoad('code')]);
+    expect(new URL(permalinkSelector(state)).searchParams.has('action')).toBe(false);
+  });
+
+  test('loads a selected action and resets to automatic for old or invalid links', () => {
+    const selected = reduceAll([indexPageLoad({ code: 'code', action: 'llvm-ir' })]);
+    expect(selected.configuration.primaryAction).toBe(PrimaryActionCore.LlvmIr);
+    const old = reduceAll([indexPageLoad({ action: 'mir' }), indexPageLoad({ code: 'code' })]);
+    expect(old.configuration.primaryAction).toBe(PrimaryActionAuto.Auto);
+    const invalid = reduceAll([
+      indexPageLoad({ action: 'mir' }),
+      indexPageLoad({ action: 'invalid' }),
+    ]);
+    expect(invalid.configuration.primaryAction).toBe(PrimaryActionAuto.Auto);
+  });
+});
 
 describe('checking if the code has changed since it was shared', () => {
   describe('string code, string gist', () => {

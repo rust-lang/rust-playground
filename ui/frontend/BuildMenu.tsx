@@ -27,6 +27,7 @@ const BuildMenu: React.FC<BuildMenuProps> = (props) => {
   const wasmLikelyToWork = useAppSelector(selectors.wasmLikelyToWork);
 
   const compile = useAppDispatchAndClose(actions.performCompile, props.close);
+  const auto = useAppDispatchAndClose(actions.performAuto, props.close);
   const compileToAssembly = useAppDispatchAndClose(actions.performCompileToAssembly, props.close);
   const compileToLLVM = useAppDispatchAndClose(actions.performCompileToLLVM, props.close);
   const compileToMir = useAppDispatchAndClose(actions.performCompileToMir, props.close);
@@ -37,6 +38,9 @@ const BuildMenu: React.FC<BuildMenuProps> = (props) => {
 
   return (
     <MenuGroup title="What do you want to do?">
+      <ButtonMenuItem name="Auto" onClick={auto}>
+        Automatically choose whether to run, build, or test the code.
+      </ButtonMenuItem>
       <ButtonMenuItem name="Run" onClick={execute}>
         Build and run the code, showing the output. Equivalent to <Code>cargo run</Code>.
       </ButtonMenuItem>

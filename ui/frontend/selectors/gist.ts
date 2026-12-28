@@ -3,6 +3,7 @@ import { source } from 'common-tags';
 
 import { baseUrlSelector, codeOrFilesSelector, linearizeCode } from '.';
 import { State } from '../reducers';
+import { PrimaryActionAuto } from '../types';
 
 const gistCodeSelector = (state: State) => state.output.gist.code;
 
@@ -19,7 +20,8 @@ const urlQuerySelector = createSelector(
   (state: State) => state.output.gist.channel,
   (state: State) => state.output.gist.mode,
   (state: State) => state.output.gist.edition,
-  (channel, mode, edition) => {
+  (state: State) => state.output.gist.primaryAction,
+  (channel, mode, edition, primaryAction) => {
     const res = new URLSearchParams();
     if (channel) {
       res.set('version', channel);
@@ -29,6 +31,9 @@ const urlQuerySelector = createSelector(
     }
     if (edition) {
       res.set('edition', edition);
+    }
+    if (primaryAction && primaryAction !== PrimaryActionAuto.Auto) {
+      res.set('action', primaryAction);
     }
     return res;
   },

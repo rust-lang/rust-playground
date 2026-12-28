@@ -17,7 +17,6 @@ Output.tsx
 Output/Execute.tsx
 Output/Section.tsx
 PageSwitcher.tsx
-Router.tsx
 SelectOne.tsx
 SelectableMenuItem.tsx
 ToolsMenu.tsx

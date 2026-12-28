@@ -36,6 +36,7 @@ import {
   PrimaryAction,
   PrimaryActionAuto,
   PrimaryActionCore,
+  PrimaryActionSchema,
   parseChannel,
   parseEdition,
   parseMode,
@@ -121,6 +122,7 @@ export const performExecute = performAndSwitchPrimaryAction(
   performExecuteOnly,
   PrimaryActionCore.Execute,
 );
+export const performAuto = performAndSwitchPrimaryAction(performAutoOnly, PrimaryActionAuto.Auto);
 export const performCompile = performAndSwitchPrimaryAction(
   performCompileOnly,
   PrimaryActionCore.Compile,
@@ -153,12 +155,14 @@ export function indexPageLoad({
   version,
   mode: modeString,
   edition: editionString,
+  action: actionString,
 }: {
   code?: string;
   gist?: string;
   version?: string;
   mode?: string;
   edition?: string;
+  action?: string;
 }): ThunkAction {
   return function (dispatch) {
     const channel = parseChannel(version) || Channel.Stable;
@@ -177,17 +181,20 @@ export function indexPageLoad({
     }
 
     const edition = maybeEdition || Edition.Rust2024;
+    const primaryAction =
+      PrimaryActionSchema.safeParse(actionString).data ?? PrimaryActionAuto.Auto;
 
     if (code) {
       dispatch(changeFileViewAutomatically(FileView.Single));
       dispatch(editCode(code));
     } else if (gist) {
-      dispatch(performGistLoad({ id: gist, channel, mode, edition }));
+      dispatch(performGistLoad({ id: gist, channel, mode, edition, primaryAction }));
     }
 
     dispatch(changeChannel(channel));
     dispatch(changeMode(mode));
     dispatch(changeEdition(edition));
+    dispatch(changePrimaryAction(primaryAction));
   };
 }
 
