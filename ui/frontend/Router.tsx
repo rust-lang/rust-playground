@@ -1,16 +1,14 @@
-import React from 'react';
 import { Reducer, UnknownAction } from '@reduxjs/toolkit';
-
-import { createBrowserHistory as createHistory, Path, Location } from 'history';
-import { createRouter, PlainOrThunk, RouterObject, StoreArg } from './uss-router';
-import UssRouter from './uss-router/Router';
-
+import { Location, Path, createBrowserHistory as createHistory } from 'history';
 import qs from 'qs';
+import React from 'react';
 import Route from 'route-parser';
 
 import * as actions from './actions';
 import { State } from './reducers';
-import { Channel, Edition, Mode, Page } from './types';
+import { Channel, Edition, Mode, Page, PrimaryAction, PrimaryActionAuto } from './types';
+import { PlainOrThunk, RouterObject, StoreArg, createRouter } from './uss-router';
+import UssRouter from './uss-router/Router';
 
 const homeRoute = new Route('/');
 const helpRoute = new Route('/help');
@@ -21,20 +19,26 @@ interface Substate {
     channel: Channel;
     mode: Mode;
     edition: Edition;
+    primaryAction: PrimaryAction;
   };
   output: {
     gist: {
       id?: string;
-    }
-  }
+    };
+  };
 }
 
-const stateSelector = ({ page, configuration: { channel, mode, edition}, output }: State): Substate => ({
+const stateSelector = ({
+  page,
+  configuration: { channel, mode, edition, primaryAction },
+  output,
+}: State): Substate => ({
   page,
   configuration: {
     channel,
     mode,
     edition,
+    primaryAction,
   },
   output: {
     gist: {
@@ -56,6 +60,10 @@ const stateToLocation = ({ page, configuration, output }: Substate): Partial<Pat
         version: configuration.channel,
         mode: configuration.mode,
         edition: configuration.edition,
+        action:
+          configuration.primaryAction === PrimaryActionAuto.Auto
+            ? undefined
+            : configuration.primaryAction,
         gist: output.gist.id,
       };
       return {
@@ -92,8 +100,12 @@ export default class Router extends React.Component<RouterProps> {
     const { store, reducer } = props;
 
     this.router = createRouter({
-      store, reducer,
-      history, stateSelector, locationToAction, stateToLocation,
+      store,
+      reducer,
+      history,
+      stateSelector,
+      locationToAction,
+      stateToLocation,
     });
   }
 

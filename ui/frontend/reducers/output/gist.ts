@@ -10,7 +10,7 @@ import * as z from 'zod';
 import { jsonGet, jsonPost, routes } from '../../api';
 import { State as RootState } from '../../reducers';
 import { baseUrlSelector, codeOrFilesSelector } from '../../selectors';
-import { Channel, Code, Edition, FileView, Mode } from '../../types';
+import { Channel, Code, Edition, FileView, Mode, PrimaryAction } from '../../types';
 import { changeFileViewAutomatically } from '../configuration';
 
 const sliceName = 'output/gist';
@@ -29,6 +29,7 @@ interface State {
   channel?: Channel;
   mode?: Mode;
   edition?: Edition;
+  primaryAction?: PrimaryAction;
   error?: string;
 }
 
@@ -41,6 +42,7 @@ interface SuccessProps {
   channel: Channel;
   mode: Mode;
   edition: Edition;
+  primaryAction: PrimaryAction;
 }
 
 type PerformGistLoadProps = Pick<
@@ -59,20 +61,23 @@ export const performGistLoad = createAsyncThunk<
   SuccessProps,
   PerformGistLoadProps,
   { state: RootState }
->(`${sliceName}/load`, async ({ id, channel, mode, edition }, { getState, dispatch }) => {
-  const state = getState();
-  const baseUrl = baseUrlSelector(state);
-  const gistUrl = new URL(routes.meta.gistLoad, baseUrl);
-  const u = new URL(id, gistUrl);
+>(
+  `${sliceName}/load`,
+  async ({ id, channel, mode, edition, primaryAction }, { getState, dispatch }) => {
+    const state = getState();
+    const baseUrl = baseUrlSelector(state);
+    const gistUrl = new URL(routes.meta.gistLoad, baseUrl);
+    const u = new URL(id, gistUrl);
 
-  const d = await jsonGet(u);
-  const gist = await GistResponseBody.parseAsync(d);
+    const d = await jsonGet(u);
+    const gist = await GistResponseBody.parseAsync(d);
 
-  const gistFileMode = typeof gist.code === 'string' ? FileView.Single : FileView.Multiple;
-  dispatch(changeFileViewAutomatically(gistFileMode));
+    const gistFileMode = typeof gist.code === 'string' ? FileView.Single : FileView.Multiple;
+    dispatch(changeFileViewAutomatically(gistFileMode));
 
-  return { ...gist, channel, mode, edition, stdout: '', stderr: '' };
-});
+    return { ...gist, channel, mode, edition, primaryAction, stdout: '', stderr: '' };
+  },
+);
 
 export const performGistSave = createAsyncThunk<SuccessProps, void, { state: RootState }>(
   `${sliceName}/save`,
@@ -80,7 +85,7 @@ export const performGistSave = createAsyncThunk<SuccessProps, void, { state: Roo
     const state = getState();
     const code = codeOrFilesSelector(state);
     const {
-      configuration: { channel, mode, edition },
+      configuration: { channel, mode, edition, primaryAction },
       output: {
         execute: { stdout = '', stderr = '' },
       },
@@ -88,7 +93,7 @@ export const performGistSave = createAsyncThunk<SuccessProps, void, { state: Roo
 
     const d = await jsonPost(routes.meta.gistSave, { code });
     const gist = await GistResponseBody.parseAsync(d);
-    return { ...gist, code, stdout, stderr, channel, mode, edition };
+    return { ...gist, code, stdout, stderr, channel, mode, edition, primaryAction };
   },
 );
 
